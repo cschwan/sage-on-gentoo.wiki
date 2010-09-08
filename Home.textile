@@ -1,3 +1,3 @@
 Welcome to the sage-on-gentoo wiki! This is the place where you will find information about the progress being made in providing split ebuilds for Sage.
 
-If you want to see remaining tasks, look at [[TODO]]. [[STATUS]] will provide detailed information about every single ebuild. If you want to help us, have a look at [[HOWTO Help]].
+If you want to see remaining tasks, look at [[TODO]]. [[STATUS]] will provide detailed information about every single ebuild.
