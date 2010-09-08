@@ -1,8 +1,19 @@
-**Here is a list of the test failures we know about in sage-on-gentoo.**
+Known test failures for Sage on Gentoo
+======================================
 
+How do I test Sage on Gentoo ? Make sure sage is installed with
+USE=testsuite and run the following command in directory where
+Sage may write to:
+
+::
+
+    sage -testall
+
+Here is a list of the test failures we know about in sage-on-gentoo. 
 They range from the trivial to the subtle and difficult to track.
 
-*Failures we don't really plan to fix*:
+Failures we don't really plan to fix
+------------------------------------
 
 - sage -t  -force_lib "devel/sage/doc/en/constructions/plotting.rst"
 
@@ -132,7 +143,8 @@ some part of sage have been installed - in the way sage does it internally.
   tested is insignificant and possibly smaller than the error caused by numerical
   factor.
 
-*Test indicating serious potential problems*:
+Test indicating serious potential problems
+------------------------------------------
 
 - sage -t  -force_lib "devel/sage/sage/rings/real_mpfr.pyx"
 
