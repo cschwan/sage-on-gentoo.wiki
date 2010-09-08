@@ -1,40 +1,94 @@
-<b> Here is a list of the test failures we know about in sage-on-gentoo.</b>
+**Here is a list of the test failures we know about in sage-on-gentoo.**
 
 They range from the trivial to the subtle and difficult to track.
 
-_First: failures we don't really plan to fix_:
+__First: failures we don't really plan to fix__:
 
 ** sage -t  -force_lib "devel/sage/doc/en/constructions/plotting.rst"
+==<pre>File "/usr/share/sage/devel/sage/doc/en/constructions/plotting.rst", line 209:
+    sage: maxima.eval('load("plotdf");')
+Expected:
+    '".../local/share/maxima/.../share/dynamics/plotdf.lisp"'
+Got:
+    '"/usr/share/maxima/5.20.1/share/dynamics/plotdf.lisp"'</pre>==
 ** sage -t  -force_lib "devel/sage/sage/interfaces/qepcad.py"
 ** sage -t  -force_lib "devel/sage/sage/interfaces/r.py"
+==<pre>File "/usr/share/sage/devel/sage/sage/interfaces/r.py", line 537:
+    sage: r.version()
+Expected:
+    ((2, 10, 1), 'R version 2.10.1 (2009-12-14)')
+Got:
+    ((2, 11, 1), 'R version 2.11.1 (2010-05-31)')
+**********************************************************************
+File "/usr/share/sage/devel/sage/sage/interfaces/r.py", line 1950:
+    sage: r.version()
+Expected:
+    ((2, 10, 1), 'R version 2.10.1 (2009-12-14)')
+Got:
+    ((2, 11, 1), 'R version 2.11.1 (2010-05-31)')</pre>==
 ** sage -t  -force_lib "devel/sage/sage/misc/dist.py"
 ** sage -t  -force_lib "devel/sage/sage/misc/package.py"
+==<pre>File "/usr/share/sage/devel/sage/sage/misc/package.py", line 158:
+    sage: is_package_installed('sage')
+Expected:
+    True
+Got:
+    False</pre>==
 
-These are caused by our porting effort. Some of them are caused
-by the fact sage hardcode version numbers or paths in the test. Some 
-other test whether some part of sage have been installed - in the way 
-sage does it internally.
+These are caused by our porting effort. Some of them are caused by the fact sage hardcode version numbers or paths in the test. Some other test whether some part of sage have been installed - in the way sage does it internally.
 
 ** sage -t  -force_lib "devel/sage/sage/finance/time_series.pyx"
+==<pre>File "/usr/share/sage/devel/sage/sage/finance/time_series.pyx", line 1708:
+    sage: finance.TimeSeries([z.hurst_exponent() for z in y]).mean()
+Expected:
+    0.579848225779347...
+Got:
+    0.57984822577934803==</pre>
 
-Numerical noise. It would be nice to track down but the error on the answer
-tested is insignificant and possibly smaller than the error caused by numerical 
-factor.
+Numerical noise. It would be nice to track down but the error on the answer tested is insignificant and possibly smaller than the error caused by numerical factor.
 
 ** sage -t  -force_lib "/usr/lib/python2.6/site-packages/sagenb/misc/sageinspect.py"
 
-The ordering of the answer may be wrong [(B,A) instead of (A,B)]. The returned 
-answer is technically correct. The ordering of the answer may be affected by a number 
-of factors - python version, arch etc... So it is actually not worth tracking down. Not everyone
-report that one. As a side note upgrading to numpy-1.4.1 lead to this test to pass for me.
+The ordering of the answer may be wrong [(B,A) instead of (A,B)]. The returned answer is technically correct. The ordering of the answer may be affected by a number of factors - python version, arch etc... So it is actually not worth tracking down. Not everyone report that one. As a side note upgrading to numpy-1.4.1 lead to this test to pass for me.
 
 _Test indicating serious potential problems_:
 
-** sage -t  -force_lib "devel/sage/sage/rings/real_mpfr.pyx"
+** ==sage -t  -force_lib "devel/sage/sage/rings/real_mpfr.pyx"==
+==<pre>------------------------------------------------------------
+Unhandled SIGSEGV: A segmentation fault occurred in Sage.
+This probably occurred because a *compiled* component
+of Sage has a bug in it (typically accessing invalid memory)
+or is not properly wrapped with _sig_on, _sig_off.
+You might want to run Sage under gdb with 'sage -gdb' to debug this.
+Sage will now terminate (sorry).
+------------------------------------------------------------</pre>==
 
 Only with >=mpfr-3 on x86, this is issue "13":http://github.com/cschwan/sage-on-gentoo/issues#issue/13.
 
 ** sage -t  -force_lib "devel/sage/sage/modular/modsym/space.py"
+==<pre>File "/usr/share/sage/devel/sage/sage/modular/modsym/space.py", line 1573:
+    sage: af.intersection_number(ell)
+Exception raised:
+    Traceback (most recent call last):
+      File "/usr/bin/ncadoctest.py", line 1231, in run_one_test
+        self.run_one_example(test, example, filename, compileflags)
+      File "/usr/bin/sagedoctest.py", line 38, in run_one_example
+        OrigDocTestRunner.run_one_example(self, test, example, filename, compileflags)
+      File "/usr/bin/ncadoctest.py", line 1172, in run_one_example
+        compileflags, 1) in test.globs
+      File "<doctest __main__.example_45[8]>", line 1, in <module>
+        af.intersection_number(ell)###line 1573:
+    sage: af.intersection_number(ell)
+      File "/usr/lib/python2.6/site-packages/sage/modular/modsym/space.py", line 1581, in intersection_number
+        B = M.integral_structure()
+      File "/usr/lib/python2.6/site-packages/sage/modular/modsym/space.py", line 1549, in integral_structure
+        J = self.free_module().intersection(I)
+      File "/usr/lib/python2.6/site-packages/sage/modules/free_module.py", line 3025, in intersection
+        W = B.kernel()
+      File "matrix2.pyx", line 2296, in sage.matrix.matrix2.Matrix.kernel (sage/matrix/matrix2.c:12787)
+      File "matrix2.pyx", line 2594, in sage.matrix.matrix2.Matrix.left_kernel (sage/matrix/matrix2.c:14042)
+      File "matrix_rational_dense.pyx", line 1255, in sage.matrix.matrix_rational_dense.Matrix_rational_dense.right_kernel (sage/matrix/matrix_rational_dense.c:12833)
+    RuntimeError</pre>==
 
 Not everyone see that one. This is issue "3":http://github.com/cschwan/sage-on-gentoo/issues#issue/3.
 
@@ -48,4 +102,4 @@ Issue "1":http://github.com/cschwan/sage-on-gentoo/issues#issue/1. This is a pyt
 
 ** sage -t  -force_lib "devel/sage/sage/plot/plot.py"
 
-This is a font problem in matplotlib as shipped in Gentoo, this is issue "18":http://github.com/cschwan/sage-on-gentoo/issues#issue/18.
+This is a font problem in matplotlib as shipped in Gentoo, this is "Issue 18":http://github.com/cschwan/sage-on-gentoo/issues#issue/18.
