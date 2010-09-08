@@ -27,6 +27,45 @@ Expected:
 Got:
     ((2, 11, 1), 'R version 2.11.1 (2010-05-31)')</pre>==
 ** sage -t  -force_lib "devel/sage/sage/misc/dist.py"
+==<pre>File "/usr/share/sage/devel/sage/sage/misc/dist.py", line 46:
+    sage: install_scripts(SAGE_TMP)
+Expected:
+    Checking that Sage has the command 'gap' installed
+    Created script ...
+Got:
+    Checking that Sage has the command 'gap' installed
+    The command 'gap' is installed outside of Sage; not adding shortcut
+    &lt;BLANKLINE&gt;
+    Checking that Sage has the command 'gp' installed
+    The command 'gp' is installed outside of Sage; not adding shortcut
+    &lt;BLANKLINE&gt;
+    Checking that Sage has the command 'singular' installed
+    The command 'singular' is not available; not adding shortcut
+    &lt;BLANKLINE&gt;
+    Checking that Sage has the command 'maxima' installed
+    The command 'maxima' is installed outside of Sage; not adding shortcut
+    &lt;BLANKLINE&gt;
+    Checking that Sage has the command 'M2' installed
+    The command 'M2' is installed outside of Sage; not adding shortcut
+    &lt;BLANKLINE&gt;
+    Checking that Sage has the command 'kash' installed
+    The command 'kash' is not available; not adding shortcut
+    &lt;BLANKLINE&gt;
+    Checking that Sage has the command 'mwrank' installed
+    The command 'mwrank' is installed outside of Sage; not adding shortcut
+    &lt;BLANKLINE&gt;
+    Checking that Sage has the command 'ipython' installed
+    The command 'ipython' is installed outside of Sage; not adding shortcut
+    &lt;BLANKLINE&gt;
+    Checking that Sage has the command 'hg' installed
+    The command 'hg' is installed outside of Sage; not adding shortcut
+    &lt;BLANKLINE&gt;
+    Checking that Sage has the command 'R' installed
+    The command 'R' is installed outside of Sage; not adding shortcut
+    &lt;BLANKLINE&gt;
+    Finished creating scripts.
+    You need not do this again even if you upgrade or move Sage.
+    The only requirement is that the command 'sage' is in the PATH. </pre>==
 ** sage -t  -force_lib "devel/sage/sage/misc/package.py"
 ==<pre>File "/usr/share/sage/devel/sage/sage/misc/package.py", line 158:
     sage: is_package_installed('sage')
@@ -90,15 +129,15 @@ Exception raised:
       File "matrix_rational_dense.pyx", line 1255, in sage.matrix.matrix_rational_dense.Matrix_rational_dense.right_kernel (sage/matrix/matrix_rational_dense.c:12833)
     RuntimeError</pre>==
 
-Not everyone see that one. This is issue "3":http://github.com/cschwan/sage-on-gentoo/issues#issue/3.
+Not everyone see that one. This is "Issue 3":http://github.com/cschwan/sage-on-gentoo/issues#issue/3.
 
 ** sage -t  -force_lib "devel/sage/sage/calculus/interpolators.pyx"
 
-Only one report of that one. Issue "6":http://github.com/cschwan/sage-on-gentoo/issues#issue/6.
+Only one report of that one. "Issue 6":http://github.com/cschwan/sage-on-gentoo/issues#issue/6.
 
 ** sage -t  -force_lib "devel/sage/sage/combinat/iet/strata.py"
 
-Issue "1":http://github.com/cschwan/sage-on-gentoo/issues#issue/1. This is a python upgrade issue, suggestion welcome.
+"Issue 1":http://github.com/cschwan/sage-on-gentoo/issues#issue/1. This is a python upgrade issue, suggestion welcome.
 
 ** sage -t  -force_lib "devel/sage/sage/plot/plot.py"
 
