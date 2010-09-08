@@ -1,0 +1,51 @@
+<b> Here is a list of the test failures we know about in sage-on-gentoo.</b>
+
+They range from the trivial to the subtle and difficult to track.
+
+_First: failures we don't really plan to fix_:
+
+** sage -t  -force_lib "devel/sage/doc/en/constructions/plotting.rst"
+** sage -t  -force_lib "devel/sage/sage/interfaces/qepcad.py"
+** sage -t  -force_lib "devel/sage/sage/interfaces/r.py"
+** sage -t  -force_lib "devel/sage/sage/misc/dist.py"
+** sage -t  -force_lib "devel/sage/sage/misc/package.py"
+
+These are caused by our porting effort. Some of them are caused
+by the fact sage hardcode version numbers or paths in the test. Some 
+other test whether some part of sage have been installed - in the way 
+sage does it internally.
+
+** sage -t  -force_lib "devel/sage/sage/finance/time_series.pyx"
+
+Numerical noise. It would be nice to track down but the error on the answer
+tested is insignificant and possibly smaller than the error caused by numerical 
+factor.
+
+** sage -t  -force_lib "/usr/lib/python2.6/site-packages/sagenb/misc/sageinspect.py"
+
+The ordering of the answer may be wrong [(B,A) instead of (A,B)]. The returned 
+answer is technically correct. The ordering of the answer may be affected by a number 
+of factors - python version, arch etc... So it is actually not worth tracking down. Not everyone
+report that one. As a side note upgrading to numpy-1.4.1 lead to this test to pass for me.
+
+_Test indicating serious potential problems_:
+
+** sage -t  -force_lib "devel/sage/sage/rings/real_mpfr.pyx"
+
+Only with >=mpfr-3 on x86, this is issue "13":http://github.com/cschwan/sage-on-gentoo/issues#issue/13.
+
+** sage -t  -force_lib "devel/sage/sage/modular/modsym/space.py"
+
+Not everyone see that one. This is issue "3":http://github.com/cschwan/sage-on-gentoo/issues#issue/3.
+
+** sage -t  -force_lib "devel/sage/sage/calculus/interpolators.pyx"
+
+Only one report of that one. Issue "6":http://github.com/cschwan/sage-on-gentoo/issues#issue/6.
+
+** sage -t  -force_lib "devel/sage/sage/combinat/iet/strata.py"
+
+Issue "1":http://github.com/cschwan/sage-on-gentoo/issues#issue/1. This is a python upgrade issue, suggestion welcome.
+
+** sage -t  -force_lib "devel/sage/sage/plot/plot.py"
+
+This is a font problem in matplotlib as shipped in Gentoo, this is issue "18":http://github.com/cschwan/sage-on-gentoo/issues#issue/18.
