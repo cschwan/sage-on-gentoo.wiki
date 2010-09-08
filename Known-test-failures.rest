@@ -1,0 +1,246 @@
+**Here is a list of the test failures we know about in sage-on-gentoo.**
+
+They range from the trivial to the subtle and difficult to track.
+
+*Failures we don't really plan to fix*:
+
+- sage -t  -force_lib "devel/sage/doc/en/constructions/plotting.rst"
+
+  ::
+
+    File "/usr/share/sage/devel/sage/doc/en/constructions/plotting.rst", line 209:
+        sage: maxima.eval('load("plotdf");')
+    Expected:
+        '".../local/share/maxima/.../share/dynamics/plotdf.lisp"'
+    Got:
+        '"/usr/share/maxima/5.20.1/share/dynamics/plotdf.lisp"'
+
+- sage -t  -force_lib "devel/sage/sage/interfaces/qepcad.py"
+
+  ::
+
+    File "/usr/share/sage/devel/sage/sage/interfaces/qepcad.py", line 552:
+        sage: _qepcad_cmd()
+    Expected:
+        'env qe=.../local/ qepcad '
+    Got:
+        'env qe=/home/gnuke/.sage qepcad '
+    **********************************************************************
+    File "/usr/share/sage/devel/sage/sage/interfaces/qepcad.py", line 554:
+        sage: _qepcad_cmd(memcells=8000000)
+    Expected:
+        'env qe=.../local/ qepcad +N8000000'
+    Got:
+        'env qe=/home/gnuke/.sage qepcad +N8000000'
+    **********************************************************************
+    File "/usr/share/sage/devel/sage/sage/interfaces/qepcad.py", line 640:
+        sage: open('%s/default.qepcadrc'%DOT_SAGE).readlines()[-1]
+    Expected:
+        'SINGULAR .../local//bin'
+    Got:
+        'SINGULAR /usr/bin'
+
+- sage -t  -force_lib "devel/sage/sage/interfaces/r.py"
+
+  ::
+
+    File "/usr/share/sage/devel/sage/sage/interfaces/r.py", line 537:
+        sage: r.version()
+    Expected:
+        ((2, 10, 1), 'R version 2.10.1 (2009-12-14)')
+    Got:
+        ((2, 11, 1), 'R version 2.11.1 (2010-05-31)')
+    **********************************************************************
+    File "/usr/share/sage/devel/sage/sage/interfaces/r.py", line 1950:
+        sage: r.version()
+    Expected:
+        ((2, 10, 1), 'R version 2.10.1 (2009-12-14)')
+    Got:
+        ((2, 11, 1), 'R version 2.11.1 (2010-05-31)')
+
+- sage -t  -force_lib "devel/sage/sage/misc/dist.py"
+
+  ::
+
+    File "/usr/share/sage/devel/sage/sage/misc/dist.py", line 46:
+        sage: install_scripts(SAGE_TMP)
+    Expected:
+        Checking that Sage has the command 'gap' installed
+        Created script ...
+    Got:
+        Checking that Sage has the command 'gap' installed
+        The command 'gap' is installed outside of Sage; not adding shortcut
+        <BLANKLINE>
+        Checking that Sage has the command 'gp' installed
+        The command 'gp' is installed outside of Sage; not adding shortcut
+        <BLANKLINE>
+        Checking that Sage has the command 'singular' installed
+        The command 'singular' is not available; not adding shortcut
+        <BLANKLINE>
+        Checking that Sage has the command 'maxima' installed
+        The command 'maxima' is installed outside of Sage; not adding shortcut
+        <BLANKLINE>
+        Checking that Sage has the command 'M2' installed
+        The command 'M2' is installed outside of Sage; not adding shortcut
+        <BLANKLINE>
+        Checking that Sage has the command 'kash' installed
+        The command 'kash' is not available; not adding shortcut
+        <BLANKLINE>
+        Checking that Sage has the command 'mwrank' installed
+        The command 'mwrank' is installed outside of Sage; not adding shortcut
+        <BLANKLINE>
+        Checking that Sage has the command 'ipython' installed
+        The command 'ipython' is installed outside of Sage; not adding shortcut
+        <BLANKLINE>
+        Checking that Sage has the command 'hg' installed
+        The command 'hg' is installed outside of Sage; not adding shortcut
+        <BLANKLINE>
+        Checking that Sage has the command 'R' installed
+        The command 'R' is installed outside of Sage; not adding shortcut
+        <BLANKLINE>
+        Finished creating scripts.
+        You need not do this again even if you upgrade or move Sage.
+        The only requirement is that the command 'sage' is in the PATH.
+
+- sage -t  -force_lib "devel/sage/sage/misc/package.py"
+
+  ::
+
+    File "/usr/share/sage/devel/sage/sage/misc/package.py", line 158:
+        sage: is_package_installed('sage')
+    Expected:
+        True
+    Got:
+        False
+
+These are caused by our porting effort. Some of them are caused by the fact
+sage hardcode version numbers or paths in the test. Some other test whether
+some part of sage have been installed - in the way sage does it internally.
+
+- sage -t  -force_lib "devel/sage/sage/finance/time_series.pyx"
+
+  ::
+
+    File "/usr/share/sage/devel/sage/sage/finance/time_series.pyx", line 1708:
+        sage: finance.TimeSeries([z.hurst_exponent() for z in y]).mean()
+    Expected:
+        0.579848225779347...
+    Got:
+        0.57984822577934803
+
+  Numerical noise. It would be nice to track down but the error on the answer
+  tested is insignificant and possibly smaller than the error caused by numerical
+  factor.
+
+*Test indicating serious potential problems*:
+
+- sage -t  -force_lib "devel/sage/sage/rings/real_mpfr.pyx"
+
+  ::
+
+    ------------------------------------------------------------
+    Unhandled SIGSEGV: A segmentation fault occurred in Sage.
+    This probably occurred because a *compiled* component
+    of Sage has a bug in it (typically accessing invalid memory)
+    or is not properly wrapped with _sig_on, _sig_off.
+    You might want to run Sage under gdb with 'sage -gdb' to debug this.
+    Sage will now terminate (sorry).
+    ------------------------------------------------------------
+
+  Only with >=dev-libs/mpfr-3 on x86, this is `Issue 13`_.
+
+- sage -t  -force_lib "devel/sage/sage/modular/modsym/space.py"
+
+  ::
+
+    File "/usr/share/sage/devel/sage/sage/modular/modsym/space.py", line 1573:
+        sage: af.intersection_number(ell)
+    Exception raised:
+        Traceback (most recent call last):
+          File "/usr/bin/ncadoctest.py", line 1231, in run_one_test
+            self.run_one_example(test, example, filename, compileflags)
+          File "/usr/bin/sagedoctest.py", line 38, in run_one_example
+            OrigDocTestRunner.run_one_example(self, test, example, filename, compileflags)
+          File "/usr/bin/ncadoctest.py", line 1172, in run_one_example
+            compileflags, 1) in test.globs
+          File "<doctest __main__.example_45[8]>", line 1, in <module>
+            af.intersection_number(ell)###line 1573:
+        sage: af.intersection_number(ell)
+          File "/usr/lib/python2.6/site-packages/sage/modular/modsym/space.py", line 1581, in intersection_number
+            B = M.integral_structure()
+          File "/usr/lib/python2.6/site-packages/sage/modular/modsym/space.py", line 1549, in integral_structure
+            J = self.free_module().intersection(I)
+          File "/usr/lib/python2.6/site-packages/sage/modules/free_module.py", line 3025, in intersection
+            W = B.kernel()
+          File "matrix2.pyx", line 2296, in sage.matrix.matrix2.Matrix.kernel (sage/matrix/matrix2.c:12787)
+          File "matrix2.pyx", line 2594, in sage.matrix.matrix2.Matrix.left_kernel (sage/matrix/matrix2.c:14042)
+          File "matrix_rational_dense.pyx", line 1255, in sage.matrix.matrix_rational_dense.Matrix_rational_dense.right_kernel                 (sage/matrix/matrix_rational_dense.c:12833)
+        RuntimeError
+
+  Not everyone sees that one. This is `Issue 3`_.
+
+- sage -t  -force_lib "devel/sage/sage/calculus/interpolators.pyx"
+
+  Only one report of that one: `Issue 6`_.
+
+- sage -t  -force_lib "devel/sage/sage/combinat/iet/strata.py"
+
+  ::
+
+    File "/usr/share/sage/devel/sage/sage/combinat/iet/strata.py", line 1331:
+        sage: c1 != c2_hyp
+    Exception raised:
+        Traceback (most recent call last):
+          File "/usr/bin/ncadoctest.py", line 1231, in run_one_test
+            self.run_one_example(test, example, filename, compileflags)
+          File "/usr/bin/sagedoctest.py", line 38, in run_one_example
+            OrigDocTestRunner.run_one_example(self, test, example, filename, compileflags)
+          File "/usr/bin/ncadoctest.py", line 1172, in run_one_example
+            compileflags, 1) in test.globs
+          File "<doctest __main__.example_37[13]>", line 1, in <module>
+            c1 != c2_hyp###line 1331:
+        sage: c1 != c2_hyp
+          File "/usr/lib/python2.6/site-packages/sage/combinat/iet/strata.py", line 1347, in __cmp__
+            return type.__cmp__(type(self),type(other))
+        AttributeError: type object 'type' has no attribute '__cmp__'
+    **********************************************************************
+    File "/usr/share/sage/devel/sage/sage/combinat/iet/strata.py", line 1333:
+        sage: c2_hyp != c2_odd
+    Exception raised:
+        Traceback (most recent call last):
+          File "/usr/bin/ncadoctest.py", line 1231, in run_one_test
+            self.run_one_example(test, example, filename, compileflags)
+          File "/usr/bin/sagedoctest.py", line 38, in run_one_example
+            OrigDocTestRunner.run_one_example(self, test, example, filename, compileflags)
+          File "/usr/bin/ncadoctest.py", line 1172, in run_one_example
+            compileflags, 1) in test.globs
+          File "<doctest __main__.example_37[14]>", line 1, in <module>
+            c2_hyp != c2_odd###line 1333:
+        sage: c2_hyp != c2_odd
+          File "/usr/lib/python2.6/site-packages/sage/combinat/iet/strata.py", line 1347, in __cmp__
+            return type.__cmp__(type(self),type(other))
+        AttributeError: type object 'type' has no attribute '__cmp__'
+
+  This is a python upgrade issue, suggestion welcome: `Issue 1`_.
+
+- sage -t  -force_lib "devel/sage/sage/plot/plot.py"
+
+  ::
+
+    File "/usr/share/sage/devel/sage/sage/plot/plot.py", line 210:
+        sage: P    # show the result
+    Expected nothing
+    Got:
+        doctest:1242: UserWarning: findfont: Font family ['cmb10'] not found. Falling back to Bitstream Vera Sans
+        doctest:1252: UserWarning: findfont: Could not match :family=Bitstream Vera     Sans:style=normal:variant=normal:weight=normal:stretch=normal:size=12.0. Returning /usr/share/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf
+        doctest:1242: UserWarning: findfont: Font family ['cmtt10'] not found. Falling back to Bitstream Vera Sans
+        doctest:1242: UserWarning: findfont: Font family ['cmss10'] not found. Falling back to Bitstream Vera Sans
+        <BLANKLINE>
+
+  This is a font problem in matplotlib as shipped in Gentoo, this is `Issue 18`_.
+
+.. _`Issue 1`: http://github.com/cschwan/sage-on-gentoo/issues#issue/1
+.. _`Issue 3`: http://github.com/cschwan/sage-on-gentoo/issues#issue/3
+.. _`Issue 6`: http://github.com/cschwan/sage-on-gentoo/issues#issue/6
+.. _`Issue 13`: http://github.com/cschwan/sage-on-gentoo/issues#issue/13
+.. _`Issue 18`: http://github.com/cschwan/sage-on-gentoo/issues#issue/18
