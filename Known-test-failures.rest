@@ -193,6 +193,48 @@ Test indicating serious potential problems
 
 - sage -t  -force_lib "devel/sage/sage/calculus/interpolators.pyx"
 
+  ::
+
+    File "/opt/sage/devel/sage/sage/calculus/interpolators.pyx", line 53:
+        sage: show(m.plot_colored() + m.plot_spiderweb())
+    Exception raised:
+        Traceback (most recent call last):
+          File "/opt/sage/local/bin/ncadoctest.py", line 1231, in run_one_test
+            self.run_one_example(test, example, filename, compileflags)
+          File "/opt/sage/local/bin/sagedoctest.py", line 38, in run_one_example
+            OrigDocTestRunner.run_one_example(self, test, example, filename, compileflags)
+          File "/opt/sage/local/bin/ncadoctest.py", line 1172, in run_one_example
+            compileflags, 1) in test.globs
+          File "<doctest __main__.example_1[8]>", line 1, in <module>
+            show(m.plot_colored() + m.plot_spiderweb())###line 53:
+        sage: show(m.plot_colored() + m.plot_spiderweb())
+          File "riemann.pyx", line 728, in sage.calculus.riemann.Riemann_Map.plot_spiderweb (sage/calculus/riemann.c:8750)
+          File "<doctest __main__.example_1[7]>", line 1, in <lambda>
+            m = Riemann_Map([lambda x: ps.value(x)], [lambda x: ps.derivative(x)],Integer(0))###line 52:
+        sage: m = Riemann_Map([lambda x: ps.value(x)], [lambda x: ps.derivative(x)],0)
+          File "interpolators.pyx", line 125, in sage.calculus.interpolators.PSpline.value (sage/calculus/interpolators.c:1270)
+        ValueError: cannot convert float NaN to integer
+    **********************************************************************
+    File "/opt/sage/devel/sage/sage/calculus/interpolators.pyx", line 183:
+        sage: show(m.plot_colored() + m.plot_spiderweb())
+    Exception raised:
+        Traceback (most recent call last):
+          File "/opt/sage/local/bin/ncadoctest.py", line 1231, in run_one_test
+            self.run_one_example(test, example, filename, compileflags)
+          File "/opt/sage/local/bin/sagedoctest.py", line 38, in run_one_example
+            OrigDocTestRunner.run_one_example(self, test, example, filename, compileflags)
+          File "/opt/sage/local/bin/ncadoctest.py", line 1172, in run_one_example
+            compileflags, 1) in test.globs
+          File "<doctest __main__.example_6[8]>", line 1, in <module>
+            show(m.plot_colored() + m.plot_spiderweb())###line 183:
+        sage: show(m.plot_colored() + m.plot_spiderweb())
+          File "riemann.pyx", line 728, in sage.calculus.riemann.Riemann_Map.plot_spiderweb (sage/calculus/riemann.c:8750)
+          File "<doctest __main__.example_6[7]>", line 1, in <lambda>
+            m = Riemann_Map([lambda x: cs.value(x)], [lambda x: cs.derivative(x)], Integer(0))###line 182:
+        sage: m = Riemann_Map([lambda x: cs.value(x)], [lambda x: cs.derivative(x)], 0)
+          File "interpolators.pyx", line 277, in sage.calculus.interpolators.CCSpline.value (sage/calculus/interpolators.c:2390)                  
+        IndexError: index out of bounds
+
   Only one report of that one: `Issue 6`_.
 
 - sage -t  -force_lib "devel/sage/sage/combinat/iet/strata.py"
