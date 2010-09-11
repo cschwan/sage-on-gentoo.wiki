@@ -1,7 +1,7 @@
 Known test failures for Sage on Gentoo
 ======================================
 
-How do I test Sage on Gentoo ? Make sure sage is installed with
+How does one test Sage on Gentoo ? Make sure sage is installed with
 USE=testsuite and run the following command in directory where
 Sage may write to:
 
@@ -127,6 +127,56 @@ Failures we don't really plan to fix
 These are caused by our porting effort. Some of them are caused by the fact
 sage hardcode version numbers or paths in the test. Some other test whether
 some part of sage have been installed - in the way sage does it internally.
+
+- sage -t  -force_lib "devel/sage/sage/graphs/graph_database.py"
+
+  ::
+
+    File "/usr/share/sage/devel/sage/sage/graphs/graph_database.py", line 759:
+        sage: q.show()
+    Expected:
+        Graph6               Num Vertices         Degree Sequence
+        ------------------------------------------------------------
+        @                    1                    [0]
+        A?                   2                    [0, 0]
+        A_                   2                    [1, 1]
+        B?                   3                    [0, 0, 0]
+        BG                   3                    [0, 1, 1]
+        BW                   3                    [1, 1, 2]
+        Bw                   3                    [2, 2, 2]
+        C?                   4                    [0, 0, 0, 0]
+        C@                   4                    [0, 0, 1, 1]
+        CB                   4                    [0, 1, 1, 2]
+
+    [..]
+
+        F_?XO                7                    [1, 1, 1, 1, 2, 2, 2]
+        FK?GW                7                    [1, 1, 1, 1, 2, 2, 2]
+    Got:
+        Graph6               Num Vertices         Degree Sequence     
+        ------------------------------------------------------------
+        @                    1                    [0]                 
+        A?                   2                    [0, 0]              
+        B?                   3                    [0, 0, 0]           
+        C?                   4                    [0, 0, 0, 0]        
+        D??                  5                    [0, 0, 0, 0, 0]     
+        E???                 6                    [0, 0, 0, 0, 0, 0]  
+        F????                7                    [0, 0, 0, 0, 0, 0, 0]
+        A_                   2                    [1, 1]              
+        BG                   3                    [0, 1, 1]           
+        C@                   4                    [0, 0, 1, 1]        
+        D?C                  5                    [0, 0, 0, 1, 1]     
+        E??G                 6                    [0, 0, 0, 0, 1, 1]  
+        F???G                7                    [0, 0, 0, 0, 0, 1, 1]
+        BW                   3                    [1, 1, 2]           
+        CB                   4                    [0, 1, 1, 2]        
+        CK                   4                    [1, 1, 1, 1]        
+
+    [...]
+
+  This one is caused by a sqlite version newer than vanilla Sage's sqlite
+  (currently 3.6.22) which orders the list differently. The different ordering
+  should not be a problem since it does break Sage's functionality.
 
 - sage -t  -force_lib "devel/sage/sage/finance/time_series.pyx"
 
