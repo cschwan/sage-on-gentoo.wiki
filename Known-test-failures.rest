@@ -176,7 +176,7 @@ some part of sage have been installed - in the way sage does it internally.
 
   This one is caused by a sqlite version newer than vanilla Sage's sqlite
   (currently 3.6.22) which orders the list differently. The different ordering
-  should not be a problem since it does break Sage's functionality.
+  should not be a problem since it doesn't break Sage's functionality.
 
 - sage -t  -force_lib "devel/sage/sage/finance/time_series.pyx"
 
@@ -325,7 +325,7 @@ Test indicating serious potential problems
             return type.__cmp__(type(self),type(other))
         AttributeError: type object 'type' has no attribute '__cmp__'
 
-  This is a python upgrade issue, suggestion welcome: `Issue 1`_.
+  This is a python upgrade issue, suggestions welcome: `Issue 1`_.
 
 - sage -t  -force_lib "devel/sage/sage/plot/plot.py"
 
