@@ -218,9 +218,10 @@ some part of sage have been installed - in the way sage does it internally.
     Got:
         0.57984822577934803
 
-  Numerical noise. It would be nice to track down but the error on the answer
-  tested is insignificant and possibly smaller than the error caused by numerical
-  factor.
+  Numerical noise. The error on the answer tested is insignificant and possibly smaller 
+  than the error caused by numerical factor. Steve Trogdon has done numerous tests on a 
+  variety of hardware and configurations of blas and lapack. Blas, lapack (implementations) 
+  and the kind of cpu all contribute to whether or not you get the expected result of the test. 
 
 Test indicating serious potential problems
 ------------------------------------------
@@ -268,7 +269,8 @@ Test indicating serious potential problems
           File "matrix_rational_dense.pyx", line 1255, in sage.matrix.matrix_rational_dense.Matrix_rational_dense.right_kernel                 (sage/matrix/matrix_rational_dense.c:12833)
         RuntimeError
 
-  Not everyone sees that one. This is `Issue 3`_.
+  Not everyone sees that one. This is `Issue 3`_. It has been identified as a problem with blas-atlas-3.9.23, presumably
+  the problem is not present in the 3.8 series.
 
 - sage -t  -force_lib "devel/sage/sage/calculus/interpolators.pyx"
 
@@ -314,7 +316,7 @@ Test indicating serious potential problems
           File "interpolators.pyx", line 277, in sage.calculus.interpolators.CCSpline.value (sage/calculus/interpolators.c:2390)                  
         IndexError: index out of bounds
 
-  Only one report of that one: `Issue 6`_.
+  Only one report of that one: `Issue 6`_. It is now identified as an issue with lapack-atlas-3.9.23.
 
 - sage -t  -force_lib "devel/sage/sage/combinat/iet/strata.py"
 
@@ -354,7 +356,7 @@ Test indicating serious potential problems
             return type.__cmp__(type(self),type(other))
         AttributeError: type object 'type' has no attribute '__cmp__'
 
-  This is a python upgrade issue, suggestions welcome: `Issue 1`_.
+  This is now solved: `Issue 1`_. If you are experiencing it, you are using an old ebuild.
 
 - sage -t  -force_lib "devel/sage/sage/plot/plot.py"
 
