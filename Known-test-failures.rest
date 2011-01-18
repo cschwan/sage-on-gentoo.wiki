@@ -125,8 +125,8 @@ Failures we don't really plan to fix
         False
 
 These are caused by our porting effort. Some of them are caused by the fact
-sage hardcode version numbers or paths in the test. Some other test whether
-some part of sage have been installed - in the way sage does it internally.
+ sage hardcode version numbers or paths in the test. Some other, test whether
+ some part of sage have been installed, in the way sage does it internally.
 
 - sage -t  -force_lib "devel/sage/sage/graphs/graph_database.py"
 
@@ -204,10 +204,9 @@ some part of sage have been installed - in the way sage does it internally.
         '\n<div class="docstring">\n    \n  <p><span class="math">x=y</span></p>\n\n\n</div>'
 
   This is caused by a newer version of sphinx which adds an additional line break
-  in front of these strings - this is harmless. 
- There is now a sage ticket to upgrade 
- to sphinx-1.0.4 ([[#10118|http://trac.sagemath.org/sage_trac/ticket/10118]]). This 
- ticket has now been merged and you shouldn't see this in sage-4.6.1.
+  in front of these strings, this is harmless. There is now a sage ticket to upgrade 
+  to sphinx-1.0.4 ([[#10118|http://trac.sagemath.org/sage_trac/ticket/10118]]). This 
+  ticket has now been merged and you shouldn't see this in sage-4.6.1.
 
 
 - sage -t  -force_lib "devel/sage/sage/finance/time_series.pyx"
