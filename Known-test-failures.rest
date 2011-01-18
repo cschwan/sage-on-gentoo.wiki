@@ -204,7 +204,10 @@ some part of sage have been installed - in the way sage does it internally.
         '\n<div class="docstring">\n    \n  <p><span class="math">x=y</span></p>\n\n\n</div>'
 
   This is caused by a newer version of sphinx which adds an additional line break
-  in front of these strings - this is harmless. There is now a sage ticket to upgrade to sphinx-1.0.4 ([[#10118|http://trac.sagemath.org/sage_trac/ticket/10118]]).
+  in front of these strings - this is harmless. 
+ There is now a sage ticket to upgrade 
+ to sphinx-1.0.4 ([[#10118|http://trac.sagemath.org/sage_trac/ticket/10118]]). This 
+ ticket has now been merged and you shouldn't see this in sage-4.6.1.
 
 
 - sage -t  -force_lib "devel/sage/sage/finance/time_series.pyx"
@@ -222,6 +225,24 @@ some part of sage have been installed - in the way sage does it internally.
   than the error caused by numerical factor. Steve Trogdon has done numerous tests on a 
   variety of hardware and configurations of blas and lapack. Blas, lapack (implementations) 
   and the kind of cpu all contribute to whether or not you get the expected result of the test. 
+
+- sage -t  -force_lib "devel/sage/sage/calculus/interpolators.pyx"
+
+  ::
+
+    File "/usr/share/sage/devel/sage/sage/calculus/interpolators.pyx", line 52:
+        sage: m = Riemann_Map([lambda x: ps.value(x)], [lambda x: ps.derivative(x)],0)
+    Expected nothing
+    Got:
+        doctest:1: ComplexWarning: Casting complex values to real discards the imaginary part
+    **********************************************************************
+    File "/usr/share/sage/devel/sage/sage/calculus/interpolators.pyx", line 183:
+        sage: m = Riemann_Map([lambda x: cs.value(x)], [lambda x: cs.derivative(x)], 0)
+    Expected nothing
+    Got:
+        doctest:1: ComplexWarning: Casting complex values to real discards the imaginary part
+
+ This is caused by using numpy-1.5.1 instead of numpy-1.5.0-r3 from the overlay. This is absolutely harmless.
 
 Test indicating serious potential problems
 ------------------------------------------
