@@ -1,0 +1,8 @@
+This is the home of the sage on gentoo project.
+There are two things that you should check out:
+# The "README":https://github.com/cschwan/sage-on-gentoo/blob/master/README.rst explaining how to use this overlay.
+# The "list of known failures":https://github.com/cschwan/sage-on-gentoo/wiki/Known-test-failures which details where the divergences from upstream sage have an impact.
+
+You can also have a look at the "outstanding issues":https://github.com/cschwan/sage-on-gentoo/issues some of them are description of work in progress really.
+
+Enjoy sage-on-gentoo!
