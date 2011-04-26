@@ -174,9 +174,10 @@ These are caused by our porting effort. Some of them are caused by the fact
 
     [...]
 
-  This one is caused by a sqlite version newer than vanilla Sage's sqlite
+  This one is caused by a sqlite 3.7.2 which is newer than vanilla Sage's sqlite
   (currently 3.6.22) which orders the list differently. The different ordering
-  should not be a problem since it doesn't break Sage's functionality.
+  should not be a problem since it doesn't break Sage's functionality. The problem goes 
+  away with sqlite 3.7.5 which will be the default in sage 4.7 upstream. 
 
 - sage -t  -force_lib  "/usr/lib/python2.6/site-packages/sagenb/misc/sphinxify.py"
 
@@ -241,7 +242,7 @@ These are caused by our porting effort. Some of them are caused by the fact
     Got:
         doctest:1: ComplexWarning: Casting complex values to real discards the imaginary part
 
- This is caused by using numpy-1.5.1 instead of numpy-1.5.0-r3 from the overlay. This is absolutely harmless.
+ This is caused by using numpy-1.5.1 instead of numpy-1.5.0-r3 from the overlay. This is absolutely harmless. Will go away in 4.7.
 
 Test indicating serious potential problems
 ------------------------------------------
