@@ -24,7 +24,7 @@ Failures we don't really plan to fix
     Expected:
         '".../local/share/maxima/.../share/dynamics/plotdf.lisp"'
     Got:
-        '"/usr/share/maxima/5.20.1/share/dynamics/plotdf.lisp"'
+        '"/usr/share/maxima/5.24.0/share/dynamics/plotdf.lisp"'
 
 - sage -t  -force_lib "devel/sage/sage/interfaces/qepcad.py"
 
@@ -127,87 +127,6 @@ Failures we don't really plan to fix
 These are caused by our porting effort. Some of them are caused by the fact
  sage hardcode version numbers or paths in the test. Some other, test whether
  some part of sage have been installed, in the way sage does it internally.
-
-- sage -t  -force_lib "devel/sage/sage/graphs/graph_database.py"
-
-  ::
-
-    File "/usr/share/sage/devel/sage/sage/graphs/graph_database.py", line 759:
-        sage: q.show()
-    Expected:
-        Graph6               Num Vertices         Degree Sequence
-        ------------------------------------------------------------
-        @                    1                    [0]
-        A?                   2                    [0, 0]
-        A_                   2                    [1, 1]
-        B?                   3                    [0, 0, 0]
-        BG                   3                    [0, 1, 1]
-        BW                   3                    [1, 1, 2]
-        Bw                   3                    [2, 2, 2]
-        C?                   4                    [0, 0, 0, 0]
-        C@                   4                    [0, 0, 1, 1]
-        CB                   4                    [0, 1, 1, 2]
-
-    [..]
-
-        F_?XO                7                    [1, 1, 1, 1, 2, 2, 2]
-        FK?GW                7                    [1, 1, 1, 1, 2, 2, 2]
-    Got:
-        Graph6               Num Vertices         Degree Sequence     
-        ------------------------------------------------------------
-        @                    1                    [0]                 
-        A?                   2                    [0, 0]              
-        B?                   3                    [0, 0, 0]           
-        C?                   4                    [0, 0, 0, 0]        
-        D??                  5                    [0, 0, 0, 0, 0]     
-        E???                 6                    [0, 0, 0, 0, 0, 0]  
-        F????                7                    [0, 0, 0, 0, 0, 0, 0]
-        A_                   2                    [1, 1]              
-        BG                   3                    [0, 1, 1]           
-        C@                   4                    [0, 0, 1, 1]        
-        D?C                  5                    [0, 0, 0, 1, 1]     
-        E??G                 6                    [0, 0, 0, 0, 1, 1]  
-        F???G                7                    [0, 0, 0, 0, 0, 1, 1]
-        BW                   3                    [1, 1, 2]           
-        CB                   4                    [0, 1, 1, 2]        
-        CK                   4                    [1, 1, 1, 1]        
-
-    [...]
-
-  This one is caused by a sqlite 3.7.2 which is newer than vanilla Sage's sqlite
-  (currently 3.6.22) which orders the list differently. The different ordering
-  should not be a problem since it doesn't break Sage's functionality. The problem goes 
-  away with sqlite 3.7.5 which will be the default in sage 4.7 upstream. 
-
-- sage -t  -force_lib  "/usr/lib/python2.6/site-packages/sagenb/misc/sphinxify.py"
-
-  ::
-
-    File "/usr/lib/python2.6/site-packages/sagenb/misc/sphinxify.py", line 69:
-        sage: sphinxify('A test')
-    Expected:
-        '<div class="docstring">\n    \n  <p>A test</p>\n\n\n</div>'
-    Got:
-        '\n<div class="docstring">\n    \n  <p>A test</p>\n\n\n</div>'
-    **********************************************************************
-    File "/usr/lib/python2.6/site-packages/sagenb/misc/sphinxify.py", line 71:
-        sage: sphinxify('**Testing**\n`monospace`')
-    Expected:
-        '<div class="docstring"...<strong>Testing</strong>\n<span class="math"...</p>\n\n\n</div>'
-    Got:
-        '\n<div class="docstring">\n    \n  <p><strong>Testing</strong>\n<span class="math">monospace</span></p>\n\n\n</div>'
-    **********************************************************************
-    File "/usr/lib/python2.6/site-packages/sagenb/misc/sphinxify.py", line 73:
-        sage: sphinxify('`x=y`')
-    Expected:
-        '<div class="docstring">\n    \n  <p><span class="math">x=y</span></p>\n\n\n</div>'
-    Got:
-        '\n<div class="docstring">\n    \n  <p><span class="math">x=y</span></p>\n\n\n</div>'
-
-  This is caused by a newer version of sphinx which adds an additional line break
-  in front of these strings, this is harmless. There is now a sage ticket to upgrade 
-  to sphinx-1.0.4 ([[#10118|http://trac.sagemath.org/sage_trac/ticket/10118]]). This 
-  ticket has now been merged and you shouldn't see this in sage-4.6.1.
 
 
 - sage -t  -force_lib "devel/sage/sage/finance/time_series.pyx"
@@ -339,45 +258,6 @@ Test indicating serious potential problems
 
   Only one report of that one: `Issue 6`_. It is now identified as an issue with lapack-atlas-3.9.23.
 
-- sage -t  -force_lib "devel/sage/sage/combinat/iet/strata.py"
-
-  ::
-
-    File "/usr/share/sage/devel/sage/sage/combinat/iet/strata.py", line 1331:
-        sage: c1 != c2_hyp
-    Exception raised:
-        Traceback (most recent call last):
-          File "/usr/bin/ncadoctest.py", line 1231, in run_one_test
-            self.run_one_example(test, example, filename, compileflags)
-          File "/usr/bin/sagedoctest.py", line 38, in run_one_example
-            OrigDocTestRunner.run_one_example(self, test, example, filename, compileflags)
-          File "/usr/bin/ncadoctest.py", line 1172, in run_one_example
-            compileflags, 1) in test.globs
-          File "<doctest __main__.example_37[13]>", line 1, in <module>
-            c1 != c2_hyp###line 1331:
-        sage: c1 != c2_hyp
-          File "/usr/lib/python2.6/site-packages/sage/combinat/iet/strata.py", line 1347, in __cmp__
-            return type.__cmp__(type(self),type(other))
-        AttributeError: type object 'type' has no attribute '__cmp__'
-    **********************************************************************
-    File "/usr/share/sage/devel/sage/sage/combinat/iet/strata.py", line 1333:
-        sage: c2_hyp != c2_odd
-    Exception raised:
-        Traceback (most recent call last):
-          File "/usr/bin/ncadoctest.py", line 1231, in run_one_test
-            self.run_one_example(test, example, filename, compileflags)
-          File "/usr/bin/sagedoctest.py", line 38, in run_one_example
-            OrigDocTestRunner.run_one_example(self, test, example, filename, compileflags)
-          File "/usr/bin/ncadoctest.py", line 1172, in run_one_example
-            compileflags, 1) in test.globs
-          File "<doctest __main__.example_37[14]>", line 1, in <module>
-            c2_hyp != c2_odd###line 1333:
-        sage: c2_hyp != c2_odd
-          File "/usr/lib/python2.6/site-packages/sage/combinat/iet/strata.py", line 1347, in __cmp__
-            return type.__cmp__(type(self),type(other))
-        AttributeError: type object 'type' has no attribute '__cmp__'
-
-  This is now solved: `Issue 1`_. If you are experiencing it, you are using an old ebuild.
 
 - sage -t  -force_lib "devel/sage/sage/plot/plot.py"
 
