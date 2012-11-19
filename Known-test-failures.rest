@@ -9,274 +9,57 @@ Sage may write to:
 
     sage -testall
 
-Here is a list of the test failures we know about in sage-on-gentoo. 
-They range from the trivial to the subtle and difficult to track.
+Here the list of failures for kiwifb in sage-5.4.1:
 
-Failures we don't really plan to fix
-------------------------------------
+::
 
-- sage -t  -force_lib "devel/sage/doc/en/constructions/plotting.rst"
+       The following tests failed:
 
-  ::
-
-    File "/usr/share/sage/devel/sage/doc/en/constructions/plotting.rst", line 209:
-        sage: maxima.eval('load("plotdf");')
-    Expected:
-        '".../local/share/maxima/.../share/dynamics/plotdf.lisp"'
-    Got:
-        '"/usr/share/maxima/5.24.0/share/dynamics/plotdf.lisp"'
-
-- sage -t  -force_lib "devel/sage/sage/interfaces/qepcad.py"
-
-  ::
-
-    File "/usr/share/sage/devel/sage/sage/interfaces/qepcad.py", line 552:
-        sage: _qepcad_cmd()
-    Expected:
-        'env qe=.../local/ qepcad '
-    Got:
-        'env qe=/home/gnuke/.sage qepcad '
-    **********************************************************************
-    File "/usr/share/sage/devel/sage/sage/interfaces/qepcad.py", line 554:
-        sage: _qepcad_cmd(memcells=8000000)
-    Expected:
-        'env qe=.../local/ qepcad +N8000000'
-    Got:
-        'env qe=/home/gnuke/.sage qepcad +N8000000'
-    **********************************************************************
-    File "/usr/share/sage/devel/sage/sage/interfaces/qepcad.py", line 640:
-        sage: open('%s/default.qepcadrc'%DOT_SAGE).readlines()[-1]
-    Expected:
-        'SINGULAR .../local//bin'
-    Got:
-        'SINGULAR /usr/bin'
-
-- sage -t  -force_lib "devel/sage/sage/interfaces/r.py"
-
-  ::
-
-    File "/usr/share/sage/devel/sage/sage/interfaces/r.py", line 537:
-        sage: r.version()
-    Expected:
-        ((2, 10, 1), 'R version 2.10.1 (2009-12-14)')
-    Got:
-        ((2, 11, 1), 'R version 2.11.1 (2010-05-31)')
-    **********************************************************************
-    File "/usr/share/sage/devel/sage/sage/interfaces/r.py", line 1950:
-        sage: r.version()
-    Expected:
-        ((2, 10, 1), 'R version 2.10.1 (2009-12-14)')
-    Got:
-        ((2, 11, 1), 'R version 2.11.1 (2010-05-31)')
-
-- sage -t  -force_lib "devel/sage/sage/misc/dist.py"
-
-  ::
-
-    File "/usr/share/sage/devel/sage/sage/misc/dist.py", line 46:
-        sage: install_scripts(SAGE_TMP)
-    Expected:
-        Checking that Sage has the command 'gap' installed
-        Created script ...
-    Got:
-        Checking that Sage has the command 'gap' installed
-        The command 'gap' is installed outside of Sage; not adding shortcut
-        <BLANKLINE>
-        Checking that Sage has the command 'gp' installed
-        The command 'gp' is installed outside of Sage; not adding shortcut
-        <BLANKLINE>
-        Checking that Sage has the command 'singular' installed
-        The command 'singular' is not available; not adding shortcut
-        <BLANKLINE>
-        Checking that Sage has the command 'maxima' installed
-        The command 'maxima' is installed outside of Sage; not adding shortcut
-        <BLANKLINE>
-        Checking that Sage has the command 'M2' installed
-        The command 'M2' is installed outside of Sage; not adding shortcut
-        <BLANKLINE>
-        Checking that Sage has the command 'kash' installed
-        The command 'kash' is not available; not adding shortcut
-        <BLANKLINE>
-        Checking that Sage has the command 'mwrank' installed
-        The command 'mwrank' is installed outside of Sage; not adding shortcut
-        <BLANKLINE>
-        Checking that Sage has the command 'ipython' installed
-        The command 'ipython' is installed outside of Sage; not adding shortcut
-        <BLANKLINE>
-        Checking that Sage has the command 'hg' installed
-        The command 'hg' is installed outside of Sage; not adding shortcut
-        <BLANKLINE>
-        Checking that Sage has the command 'R' installed
-        The command 'R' is installed outside of Sage; not adding shortcut
-        <BLANKLINE>
-        Finished creating scripts.
-        You need not do this again even if you upgrade or move Sage.
-        The only requirement is that the command 'sage' is in the PATH.
-
-- sage -t  -force_lib "devel/sage/sage/misc/package.py"
-
-  ::
-
-    File "/usr/share/sage/devel/sage/sage/misc/package.py", line 158:
-        sage: is_package_installed('sage')
-    Expected:
-        True
-    Got:
-        False
-
-These are caused by our porting effort. Some of them are caused by the fact
- sage hardcode version numbers or paths in the test. Some other, test whether
- some part of sage have been installed, in the way sage does it internally.
+	01)sage -t -long  -force_lib devel/sage-main/sage/libs/ppl.pyx # 3 doctests failed
+	02)sage -t -long  -force_lib devel/sage-main/sage/tests/cmdline.py # 4 doctests failed
+	03)sage -t -long  -force_lib devel/sage-main/sage/rings/polynomial/pbori.pyx # 5 doctests failed
+	04)sage -t -long  -force_lib devel/sage-main/sage/interfaces/r.py # 2 doctests failed
+	05)sage -t -long  -force_lib devel/sage-main/sage/interfaces/maxima_lib.py # 1 doctests failed
+	06)sage -t -long  -force_lib devel/sage-main/sage/symbolic/constants.py # 1 doctests failed
+	07)sage -t -long  -force_lib devel/sage-main/sage/libs/ecl.pyx # 1 doctests failed
+	08)sage -t -long  -force_lib devel/sage-main/sage/calculus/test_sympy.py # 1 doctests failed
+	09)sage -t -long  -force_lib devel/sage-main/sage/matrix/matrix_double_dense.pyx # 1 doctests failed
+	10)sage -t -long  -force_lib devel/sage-main/sage/misc/inline_fortran.py # 3 doctests failed
+	11)sage -t -long  -force_lib devel/sage-main/sage/misc/lazy_import_cache.py # 1 doctests failed
+	12)sage -t -long  -force_lib devel/sage-main/sage/misc/package.py # 2 doctests failed
+	13)sage -t -long  -force_lib devel/sage-main/sage/interfaces/gp.py # 1 doctests failed
+	14)sage -t -long  -force_lib devel/sage-main/sage/misc/cython.py # 2 doctests failed
+	15)sage -t -long  -force_lib devel/sage-main/doc/en/constructions/plotting.rst # 1 doctests failed
 
 
-- sage -t  -force_lib "devel/sage/sage/finance/time_series.pyx"
+In order:
 
-  ::
+01) caused by ppl upgrade compared to vanilla sage (0.12.1 instead of 0.11.x)
 
-    File "/usr/share/sage/devel/sage/sage/finance/time_series.pyx", line 1708:
-        sage: finance.TimeSeries([z.hurst_exponent() for z in y]).mean()
-    Expected:
-        0.579848225779347...
-    Got:
-        0.57984822577934803
+02) There is plenty of stuff broken in this test either because we neutered it or for some unknown reason. There are at least one failure that needs more study.
 
-  Numerical noise. The error on the answer tested is insignificant and possibly smaller 
-  than the error caused by numerical factor. Steve Trogdon has done numerous tests on a 
-  variety of hardware and configurations of blas and lapack. Blas, lapack (implementations) 
-  and the kind of cpu all contribute to whether or not you get the expected result of the test. 
+03) The results of the failing tests are actually random. For some reason we get different results from vanilla sage but Alexander Dreyer (polybori dev) says our results are OK.
 
-- sage -t  -force_lib "devel/sage/sage/calculus/interpolators.pyx"
+04) These tests for the version of R which 2.14.1 in vanilla sage. I have 2.15.2
 
-  ::
+05) strange ecls related error. Not sure how to solve it.
 
-    File "/usr/share/sage/devel/sage/sage/calculus/interpolators.pyx", line 52:
-        sage: m = Riemann_Map([lambda x: ps.value(x)], [lambda x: ps.derivative(x)],0)
-    Expected nothing
-    Got:
-        doctest:1: ComplexWarning: Casting complex values to real discards the imaginary part
-    **********************************************************************
-    File "/usr/share/sage/devel/sage/sage/calculus/interpolators.pyx", line 183:
-        sage: m = Riemann_Map([lambda x: cs.value(x)], [lambda x: cs.derivative(x)], 0)
-    Expected nothing
-    Got:
-        doctest:1: ComplexWarning: Casting complex values to real discards the imaginary part
+06) sympy 0.7.2 is at fault here. sage uses 0.7.1 this is due to a small difference between 0.7.1 and 0.7.2 - should be fixed.
 
- This is caused by using numpy-1.5.1 instead of numpy-1.5.0-r3 from the overlay. This is absolutely harmless. Will go away in 4.7.
+07) ecls error with unicode enabled. Hard to fix, shouldn't be there if ecls is compiled without unicode.
 
-Test indicating serious potential problems
-------------------------------------------
+08) see (6) ascii art from sympy 0.7.2
 
-- sage -t  -force_lib "devel/sage/sage/rings/real_mpfr.pyx"
+09) Numerical noise because I use openblas rather than ATLAS
 
-  ::
+10) parallel test errors - this is not reproducible when tested individually.
 
-    ------------------------------------------------------------
-    Unhandled SIGSEGV: A segmentation fault occurred in Sage.
-    This probably occurred because a *compiled* component
-    of Sage has a bug in it (typically accessing invalid memory)
-    or is not properly wrapped with _sig_on, _sig_off.
-    You might want to run Sage under gdb with 'sage -gdb' to debug this.
-    Sage will now terminate (sorry).
-    ------------------------------------------------------------
+11) Likely due to my work on issue #151 nothing to worry about. Just strange.
 
-  Only with >=dev-libs/mpfr-3 on x86, this is `Issue 13`_.
+12) Neutering and possibly missing variables from vanilla sage. This functionality is not used and shouldn't be used in sage-on-gentoo.
 
-- sage -t  -force_lib "devel/sage/sage/modular/modsym/space.py"
+13) test for a particular path for stuff in pari/gp, nothing to see.
 
-  ::
+14) difference in cblas libraries used. You shouldn't have an error if you use ATLAS.
 
-    File "/usr/share/sage/devel/sage/sage/modular/modsym/space.py", line 1573:
-        sage: af.intersection_number(ell)
-    Exception raised:
-        Traceback (most recent call last):
-          File "/usr/bin/ncadoctest.py", line 1231, in run_one_test
-            self.run_one_example(test, example, filename, compileflags)
-          File "/usr/bin/sagedoctest.py", line 38, in run_one_example
-            OrigDocTestRunner.run_one_example(self, test, example, filename, compileflags)
-          File "/usr/bin/ncadoctest.py", line 1172, in run_one_example
-            compileflags, 1) in test.globs
-          File "<doctest __main__.example_45[8]>", line 1, in <module>
-            af.intersection_number(ell)###line 1573:
-        sage: af.intersection_number(ell)
-          File "/usr/lib/python2.6/site-packages/sage/modular/modsym/space.py", line 1581, in intersection_number
-            B = M.integral_structure()
-          File "/usr/lib/python2.6/site-packages/sage/modular/modsym/space.py", line 1549, in integral_structure
-            J = self.free_module().intersection(I)
-          File "/usr/lib/python2.6/site-packages/sage/modules/free_module.py", line 3025, in intersection
-            W = B.kernel()
-          File "matrix2.pyx", line 2296, in sage.matrix.matrix2.Matrix.kernel (sage/matrix/matrix2.c:12787)
-          File "matrix2.pyx", line 2594, in sage.matrix.matrix2.Matrix.left_kernel (sage/matrix/matrix2.c:14042)
-          File "matrix_rational_dense.pyx", line 1255, in sage.matrix.matrix_rational_dense.Matrix_rational_dense.right_kernel                 (sage/matrix/matrix_rational_dense.c:12833)
-        RuntimeError
-
-  Not everyone sees that one. This is `Issue 3`_. It has been identified as a problem with blas-atlas-3.9.23, presumably
-  the problem is not present in the 3.8 series.
-
-- sage -t  -force_lib "devel/sage/sage/calculus/interpolators.pyx"
-
-  ::
-
-    File "/opt/sage/devel/sage/sage/calculus/interpolators.pyx", line 53:
-        sage: show(m.plot_colored() + m.plot_spiderweb())
-    Exception raised:
-        Traceback (most recent call last):
-          File "/opt/sage/local/bin/ncadoctest.py", line 1231, in run_one_test
-            self.run_one_example(test, example, filename, compileflags)
-          File "/opt/sage/local/bin/sagedoctest.py", line 38, in run_one_example
-            OrigDocTestRunner.run_one_example(self, test, example, filename, compileflags)
-          File "/opt/sage/local/bin/ncadoctest.py", line 1172, in run_one_example
-            compileflags, 1) in test.globs
-          File "<doctest __main__.example_1[8]>", line 1, in <module>
-            show(m.plot_colored() + m.plot_spiderweb())###line 53:
-        sage: show(m.plot_colored() + m.plot_spiderweb())
-          File "riemann.pyx", line 728, in sage.calculus.riemann.Riemann_Map.plot_spiderweb (sage/calculus/riemann.c:8750)
-          File "<doctest __main__.example_1[7]>", line 1, in <lambda>
-            m = Riemann_Map([lambda x: ps.value(x)], [lambda x: ps.derivative(x)],Integer(0))###line 52:
-        sage: m = Riemann_Map([lambda x: ps.value(x)], [lambda x: ps.derivative(x)],0)
-          File "interpolators.pyx", line 125, in sage.calculus.interpolators.PSpline.value (sage/calculus/interpolators.c:1270)
-        ValueError: cannot convert float NaN to integer
-    **********************************************************************
-    File "/opt/sage/devel/sage/sage/calculus/interpolators.pyx", line 183:
-        sage: show(m.plot_colored() + m.plot_spiderweb())
-    Exception raised:
-        Traceback (most recent call last):
-          File "/opt/sage/local/bin/ncadoctest.py", line 1231, in run_one_test
-            self.run_one_example(test, example, filename, compileflags)
-          File "/opt/sage/local/bin/sagedoctest.py", line 38, in run_one_example
-            OrigDocTestRunner.run_one_example(self, test, example, filename, compileflags)
-          File "/opt/sage/local/bin/ncadoctest.py", line 1172, in run_one_example
-            compileflags, 1) in test.globs
-          File "<doctest __main__.example_6[8]>", line 1, in <module>
-            show(m.plot_colored() + m.plot_spiderweb())###line 183:
-        sage: show(m.plot_colored() + m.plot_spiderweb())
-          File "riemann.pyx", line 728, in sage.calculus.riemann.Riemann_Map.plot_spiderweb (sage/calculus/riemann.c:8750)
-          File "<doctest __main__.example_6[7]>", line 1, in <lambda>
-            m = Riemann_Map([lambda x: cs.value(x)], [lambda x: cs.derivative(x)], Integer(0))###line 182:
-        sage: m = Riemann_Map([lambda x: cs.value(x)], [lambda x: cs.derivative(x)], 0)
-          File "interpolators.pyx", line 277, in sage.calculus.interpolators.CCSpline.value (sage/calculus/interpolators.c:2390)                  
-        IndexError: index out of bounds
-
-  Only one report of that one: `Issue 6`_. It is now identified as an issue with lapack-atlas-3.9.23.
-
-
-- sage -t  -force_lib "devel/sage/sage/plot/plot.py"
-
-  ::
-
-    File "/usr/share/sage/devel/sage/sage/plot/plot.py", line 210:
-        sage: P    # show the result
-    Expected nothing
-    Got:
-        doctest:1242: UserWarning: findfont: Font family ['cmb10'] not found. Falling back to Bitstream Vera Sans
-        doctest:1252: UserWarning: findfont: Could not match :family=Bitstream Vera     Sans:style=normal:variant=normal:weight=normal:stretch=normal:size=12.0. Returning /usr/share/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf
-        doctest:1242: UserWarning: findfont: Font family ['cmtt10'] not found. Falling back to Bitstream Vera Sans
-        doctest:1242: UserWarning: findfont: Font family ['cmss10'] not found. Falling back to Bitstream Vera Sans
-        <BLANKLINE>
-
-  This is a font problem in matplotlib as shipped in Gentoo, this is `Issue 18`_.
-
-.. _`Issue 1`: http://github.com/cschwan/sage-on-gentoo/issues#issue/1
-.. _`Issue 3`: http://github.com/cschwan/sage-on-gentoo/issues#issue/3
-.. _`Issue 6`: http://github.com/cschwan/sage-on-gentoo/issues#issue/6
-.. _`Issue 13`: http://github.com/cschwan/sage-on-gentoo/issues#issue/13
-.. _`Issue 18`: http://github.com/cschwan/sage-on-gentoo/issues#issue/18
+15) same as (13) but for maxima instead of pari/gp.
