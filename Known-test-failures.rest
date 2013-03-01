@@ -38,7 +38,7 @@ In order:
 
 02) There is plenty of stuff broken in this test either because we neutered it or for some unknown reason. There are at least one failure that needs more study.
 
-03) The results of the failing tests are actually random. For some reason we get different results from vanilla sage but Alexander Dreyer (polybori dev) says our results are OK.
+03) The results of the failing tests are actually random. For some reason we get different results from vanilla sage but Alexander Dreyer (polybori dev) says our results are OK. This actually caused by a change in a random number generator in the boost library.
 
 04) These tests for the version of R which 2.14.1 in vanilla sage. I have 2.15.2
 
