@@ -63,3 +63,65 @@ In order:
 14) difference in cblas libraries used. You shouldn't have an error if you use ATLAS.
 
 15) same as (13) but for maxima instead of pari/gp.
+
+
+Here the list of failures for cschwan in sage-5.8:
+
+::
+
+ The following tests failed:
+
+ 01) sage -t  /usr/lib64/python2.7/site-packages/sagenb/notebook/misc.py # 2 doctests failed
+ 02) sage -t  devel/sage-main/sage/calculus/interpolators.pyx # 2 doctests failed
+ 03) sage -t  devel/sage-main/sage/calculus/riemann.pyx # 13 doctests failed
+ 04) sage -t  devel/sage-main/sage/calculus/test_sympy.py # 1 doctests failed
+ 05) sage -t  devel/sage-main/sage/functions/hyperbolic.py # 2 doctests failed
+ 06) sage -t  devel/sage-main/sage/interfaces/qepcad.py # 1 doctests failed
+ 07) sage -t  devel/sage-main/sage/libs/gap/element.pyx # 4 doctests failed
+ 08) sage -t  devel/sage-main/sage/misc/inline_fortran.py # 4 doctests failed
+ 09) sage -t  devel/sage-main/sage/misc/lazy_import_cache.py # 1 doctests failed
+ 10) sage -t  devel/sage-main/sage/misc/package.py # 2 doctests failed
+ 11) sage -t  devel/sage-main/sage/modules/vector_double_dense.pyx # 1 doctests failed
+ 12) sage -t  devel/sage-main/sage/plot/matrix_plot.py # 1 doctests failed
+ 13) sage -t  devel/sage-main/sage/plot/plot3d/implicit_surface.pyx # 2 doctests failed
+ 14) sage -t  devel/sage-main/sage/plot/plot_field.py # 1 doctests failed
+ 15) sage -t  devel/sage-main/sage/rings/polynomial/polynomial_element.pyx # 1 doctests failed
+ 16) sage -t  devel/sage-main/sage/symbolic/constants.py # 1 doctests failed
+ 17) sage -t  devel/sage-main/sage/symbolic/function.pyx # 1 doctests failed
+
+
+In order:
+
+01) Reordering issue
+
+02) "RuntimeWarning: divide by zero encountered in divide"
+
+03) "RuntimeWarning: divide by zero encountered in divide"
+
+04) Format issue caused by upgrade from sympy 0.7.1 to 0.7.2 
+
+05) "RuntimeWarning: divide by zero encountered in divide"
+
+06) Doctest looks for the non-existent file "/usr//default.qepcadrc" - has to be fixed
+
+07) LibGAP error and Reordering issue
+
+08) Fortran errors ?
+
+09) Will be fixed with Sage 5.9
+
+10) Has to be fixed
+
+11) "RuntimeWarning: divide by zero encountered in power"
+
+12) ?
+
+13) ?
+
+14) Numerical precision issue
+
+15) ?
+
+16) Format issue caused by upgrade from sympy 0.7.1 to 0.7.2 
+
+17) "RuntimeWarning: divide by zero encountered in divide"
