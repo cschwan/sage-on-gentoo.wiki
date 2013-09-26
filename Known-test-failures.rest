@@ -9,6 +9,59 @@ Sage may write to:
 
     sage -testall
 
+First observed in sage 5.12_beta5 but likely present in all sage from now on. A number of doctests involving matplotlib fail with the following output:
+
+::
+
+    doctest:2182: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2183: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2185: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2186: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2187: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2188: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2189: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2191: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2194: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2198: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2200: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2201: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2203: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2205: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2210: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2213: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2215: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2216: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2217: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2218: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2219: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2221: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2222: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2226: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2231: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2236: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2239: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2240: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2241: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2242: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2250: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2257: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2262: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2265: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2270: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2284: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2290: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2293: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2298: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2303: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2310: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2313: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2315: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2317: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+    doctest:2319: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
+
+
+This is caused by the update of pyparsing to 2.0.1 in the main tree. This is a known issue for the matplotlib devs [http://sourceforge.net/mailarchive/forum.php?thread_name=rowen-5A7CDD.12173024072013%40news.gmane.org&forum_name=matplotlib-devel]
+
 Here the list of failures for kiwifb in sage-5.4.1:
 
 ::
