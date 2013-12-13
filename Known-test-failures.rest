@@ -9,6 +9,13 @@ Sage may write to:
 
     sage -testall
 
+First observed in sage 6.0_beta4 but will affect anyone using numpy 1.8 until matplotlib gets its act together:
+
+::
+
+   doctest:11: ModuleDeprecationWarning: The oldnumeric module will be dropped in Numpy 1.9
+
+
 First observed in sage 5.12_beta5 but likely present in all sage from now on. A number of doctests involving matplotlib fail with the following output:
 
 ::
