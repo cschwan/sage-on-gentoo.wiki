@@ -67,7 +67,7 @@ First observed in sage 5.12_beta5 but likely present in all sage from now on. A 
     doctest:2319: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
 
 
-This is caused by the update of pyparsing to 2.0.1 in the main tree. This is a known issue for the matplotlib devs [http://sourceforge.net/mailarchive/forum.php?thread_name=rowen-5A7CDD.12173024072013%40news.gmane.org&forum_name=matplotlib-devel]
+This is caused by the update of pyparsing to 2.0.1 in the main tree. This is a known issue for the matplotlib devs [http://sourceforge.net/mailarchive/forum.php?thread_name=rowen-5A7CDD.12173024072013%40news.gmane.org&forum_name=matplotlib-devel]. It turns out that the deprecation may have been in error and the message will disappear in pyparsing 2.0.2 [https://github.com/matplotlib/matplotlib/pull/2266#issuecomment-24896344].
 
 Here the list of failures for kiwifb in sage-5.4.1:
 
