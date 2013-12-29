@@ -69,61 +69,6 @@ First observed in sage 5.12_beta5 but likely present in all sage from now on. A 
 
 This is caused by the update of pyparsing to 2.0.1 in the main tree. This is a known issue for the matplotlib devs [http://sourceforge.net/mailarchive/forum.php?thread_name=rowen-5A7CDD.12173024072013%40news.gmane.org&forum_name=matplotlib-devel]. It turns out that the deprecation may have been in error and the message will disappear in pyparsing 2.0.2 [https://github.com/matplotlib/matplotlib/pull/2266#issuecomment-24896344].
 
-Here the list of failures for kiwifb in sage-5.4.1:
-
-::
-
-       The following tests failed:
-
-	01)sage -t -long  -force_lib devel/sage-main/sage/libs/ppl.pyx # 3 doctests failed
-	02)sage -t -long  -force_lib devel/sage-main/sage/tests/cmdline.py # 4 doctests failed
-	03)sage -t -long  -force_lib devel/sage-main/sage/rings/polynomial/pbori.pyx # 5 doctests failed
-	04)sage -t -long  -force_lib devel/sage-main/sage/interfaces/r.py # 2 doctests failed
-	05)sage -t -long  -force_lib devel/sage-main/sage/interfaces/maxima_lib.py # 1 doctests failed
-	06)sage -t -long  -force_lib devel/sage-main/sage/symbolic/constants.py # 1 doctests failed
-	07)sage -t -long  -force_lib devel/sage-main/sage/libs/ecl.pyx # 1 doctests failed
-	08)sage -t -long  -force_lib devel/sage-main/sage/calculus/test_sympy.py # 1 doctests failed
-	09)sage -t -long  -force_lib devel/sage-main/sage/matrix/matrix_double_dense.pyx # 1 doctests failed
-	10)sage -t -long  -force_lib devel/sage-main/sage/misc/inline_fortran.py # 3 doctests failed
-	11)sage -t -long  -force_lib devel/sage-main/sage/misc/lazy_import_cache.py # 1 doctests failed
-	12)sage -t -long  -force_lib devel/sage-main/sage/misc/package.py # 2 doctests failed
-	13)sage -t -long  -force_lib devel/sage-main/sage/interfaces/gp.py # 1 doctests failed
-	14)sage -t -long  -force_lib devel/sage-main/sage/misc/cython.py # 2 doctests failed
-	15)sage -t -long  -force_lib devel/sage-main/doc/en/constructions/plotting.rst # 1 doctests failed
-
-
-In order:
-
-01) caused by ppl upgrade compared to vanilla sage (0.12.1 instead of 0.11.x)
-
-02) There is plenty of stuff broken in this test either because we neutered it or for some unknown reason. There are at least one failure that needs more study.
-
-03) The results of the failing tests are actually random. For some reason we get different results from vanilla sage but Alexander Dreyer (polybori dev) says our results are OK. This actually caused by a change in a random number generator in the boost library.
-
-04) These tests for the version of R which 2.14.1 in vanilla sage. I have 2.15.2
-
-05) strange ecls related error. Not sure how to solve it.
-
-06) sympy 0.7.2 is at fault here. sage uses 0.7.1 this is due to a small difference between 0.7.1 and 0.7.2 - should be fixed.
-
-07) ecls error with unicode enabled. Hard to fix, shouldn't be there if ecls is compiled without unicode.
-
-08) see (6) ascii art from sympy 0.7.2
-
-09) Numerical noise because I use openblas rather than ATLAS
-
-10) parallel test errors - this is not reproducible when tested individually.
-
-11) Likely due to my work on issue #151 nothing to worry about. Just strange.
-
-12) Neutering and possibly missing variables from vanilla sage. This functionality is not used and shouldn't be used in sage-on-gentoo.
-
-13) test for a particular path for stuff in pari/gp, nothing to see.
-
-14) difference in cblas libraries used. You shouldn't have an error if you use ATLAS.
-
-15) same as (13) but for maxima instead of pari/gp.
-
 
 Here the list of failures for cschwan in sage-5.8:
 
@@ -185,3 +130,58 @@ In order:
 16) Format issue caused by upgrade from sympy 0.7.1 to 0.7.2 
 
 17) "RuntimeWarning: divide by zero encountered in divide"
+
+
+List of failures for kiwifb with 6.0 (numpy 1.8, scipy 0.12, sympy 0.7.4.1, networkx 1.8.1, openblas)
+
+::
+
+ The following tests failed:
+
+ 01) sage -t --long /usr/share/doc/sage/common/custom-sphinx-build.py  # NameError in doctesting framework
+ 02) sage -t --long /usr/share/doc/sage/common/builder.py  # SystemExit in doctesting framework
+ 03) sage -t --long /usr/share/sage/src/sage/schemes/elliptic_curves/gal_reps.py  # Bad exit: 1
+ 04) sage -t --long /usr/share/sage/src/sage/symbolic/expression.pyx  # 1 doctest failed
+ 05) sage -t --long /usr/share/sage/src/sage/plot/graphics.py  # 1 doctest failed
+ 06) sage -t --long /usr/share/sage/src/sage/functions/bessel.py  # 1 doctest failed
+ 07) sage -t --long /usr/share/sage/src/sage/graphs/generic_graph.py  # 1 doctest failed
+ 08) sage -t --long /usr/share/sage/src/sage/misc/sagedoc.py  # 1 doctest failed
+ 09) sage -t --long /usr/share/sage/src/sage/tests/cmdline.py  # 2 doctests failed
+ 10) sage -t --long /usr/share/doc/sage/en/prep/Symbolics-and-Basic-Plotting.rst  # 1 doctest failed
+ 11) sage -t --long /usr/share/sage/src/sage/modules/free_module_element.pyx  # 1 doctest failed
+ 12) sage -t --long /usr/share/sage/src/sage/rings/integer.pyx  # 1 doctest failed
+ 13) sage -t --long /usr/share/sage/src/sage/interfaces/tests.py  # 1 doctest failed
+ 14) sage -t --long /usr/share/sage/src/sage/tests/book_stein_modform.py  # 1 doctest failed
+ 15) sage -t --long /usr/share/sage/src/sage/matrix/matrix_space.py  # 1 doctest failed
+ 16) sage -t --long /usr/share/sage/src/sage/doctest/control.py  # 1 doctest failed
+ 17) sage -t --long /usr/share/sage/src/sage/rings/polynomial/multi_polynomial_libsingular.pyx  # 1 doctest failed
+ 18) sage -t --long /usr/share/sage/src/sage/functions/log.py  # 1 doctest failed
+ 19) sage -t --long /usr/share/sage/src/sage/numerical/mip.pyx  # 1 doctest failed
+ 20) sage -t --long /usr/share/sage/src/sage/matrix/matrix_double_dense.pyx  # 1 doctest failed
+ 21) sage -t --long /usr/lib64/python2.7/site-packages/sagenb/misc/sphinxify.py  # 3 doctests failed
+ 22) sage -t --long /usr/share/sage/src/sage/all.py  # 1 doctest failed
+ 23) sage -t --long /usr/share/sage/src/sage/geometry/polyhedron/backend_cdd.py  # 1 doctest failed
+ 24) sage -t --long /usr/share/sage/src/sage/modules/vector_double_dense.pyx  # 1 doctest failed
+ 25) sage -t --long /usr/share/sage/src/sage/interfaces/qepcad.py  # 1 doctest failed
+ 26) sage -t --long /usr/lib64/python2.7/site-packages/sagenb/notebook/misc.py  # 2 doctests failed
+
+
+In no particular order:
+
+01 & 02 : doctesting framework breaking down for python files building the documentation. Files will be removed in the near future.
+
+Deprecation warning from numpy 1.8: 04, 05, 07, 10, 11, 15 and 18
+
+Other warnings: 24 (divide by zero)
+
+Path differences (to be fixed, as much as possible): 08, 22 (stupid check), 25
+
+Output difference: 06 (same numerical result, different format), 14 (answer may be equivalent), 19 (up to 1e-15), 20 (openblas instead of atlas error in 1e-17), 23 (cddlib? should fail but we get a result), 26 (external json used in Gentoo)
+
+python-exec instead of python: 09
+
+Mysterious failure: 03 (bad exit - sage breaks at the end of the test), 09, 13 (ecls), 16 (doctesting framework), 17 (singular/libsingular patch missing?)
+
+gmp/mpir difference: 12 (test meant to fail and does so but with a different output)
+
+Formatting element: 21 (likely caused by sphinx version difference)
