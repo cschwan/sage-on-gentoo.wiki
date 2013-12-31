@@ -168,13 +168,13 @@ List of failures for kiwifb with 6.0 (numpy 1.8, scipy 0.12, sympy 0.7.4.1, netw
 
 In no particular order:
 
-01 & 02 : doctesting framework breaking down for python files building the documentation. Files will be removed in the near future.
+01 & 02 : doctesting framework breaking down for python files building the documentation. Files will be removed in the near future. (dealt with with sage-doc-6.0-r3)
 
 Deprecation warning from numpy 1.8: 04, 05, 07, 10, 11, 15 and 18
 
 Other warnings: 24 (divide by zero)
 
-Path differences (to be fixed, as much as possible): 08, 22 (stupid check), 25
+Path differences (to be fixed, as much as possible): 08 (dealt with in sage-6.0-r1), 22 (stupid check), 25
 
 Output difference: 06 (same numerical result, different format), 14 (answer may be equivalent), 19 (up to 1e-15), 20 (openblas instead of atlas error in 1e-17), 23 (cddlib? should fail but we get a result), 26 (external json used in Gentoo)
 
