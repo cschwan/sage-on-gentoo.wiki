@@ -180,7 +180,7 @@ Output difference: 06 (same numerical result, different format), 14 (answer may 
 
 python-exec instead of python: 09
 
-Mysterious failure: 03 (bad exit - sage breaks at the end of the test), 09, 13 (ecls), 16 (doctesting framework), 17 (singular/libsingular patch missing?)
+Mysterious failure: 03 (bad exit - sage breaks at the end of the test), 09, 13 (ecls), 16 (doctesting framework), 17 (singular/libsingular patch missing? Yes see trac 13770)
 
 gmp/mpir difference: 12 (test meant to fail and does so but with a different output)
 
