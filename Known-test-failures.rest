@@ -9,7 +9,7 @@ Sage may write to:
 
     sage -testall
 
-First observed in sage 6.0_beta4 but will affect anyone using numpy 1.8 until matplotlib gets its act together:
+First observed in sage 6.0_beta4 but will affect anyone using numpy 1.8 until scipy removes it (and not matplotlib)
 
 ::
 
