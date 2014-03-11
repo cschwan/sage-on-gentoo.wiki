@@ -170,7 +170,7 @@ Other warnings: 24 (divide by zero)
 
 Path differences (to be fixed, as much as possible): 22 (stupid check), 25
 
-Output difference: 06 (same numerical result, different format), 14 (answer may be equivalent), 19 (up to 1e-15), 20 (openblas instead of atlas error in 1e-17), 23 (cddlib? should fail but we get a result), 26 (external json used in Gentoo)
+Output difference: 06 (same numerical result, different format), 19 (up to 1e-15), 20 (openblas instead of atlas error in 1e-17), 23 (cddlib? should fail but we get a result), 26 (external json used in Gentoo)
 
 python-exec instead of python: 09
 
@@ -178,6 +178,6 @@ use of kash-bin: 03 - bad exit. Only happens when kash-bin is installed so the f
 
 Mysterious failure: 09, 13 (ecls), 16 (doctesting framework)
 
-gmp/mpir difference: 12 (test meant to fail and does so but with a different output)
+gmp/mpir difference: 12 (test meant to fail and does so but with a different output), 14 (see [http://trac.sagemath.org/ticket/12661#comment:35])
 
 Formatting element: 21 (likely caused by sphinx version difference)
