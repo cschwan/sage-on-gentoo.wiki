@@ -9,175 +9,28 @@ Sage may write to:
 
     sage -testall
 
-First observed in sage 6.0_beta4 but will affect anyone using numpy 1.8 until scipy removes it (and not matplotlib)
+Results from kiwifb with 6.6.beta6 on x86_64.
 
 ::
 
-   doctest:11: ModuleDeprecationWarning: The oldnumeric module will be dropped in Numpy 1.9
+    sage -t --long /usr/share/sage/src/sage/tests/cmdline.py  # 1 doctest failed
+    sage -t --long /usr/share/sage/src/sage/interfaces/tests.py  # 1 doctest failed
+    sage -t --long /usr/share/sage/src/sage/functions/other.py  # 2 doctests failed
+    sage -t --long /usr/share/sage/src/sage/matrix/matrix_double_dense.pyx  # 1 doctest failed
+    sage -t --long /usr/share/doc/sage/en/constructions/algebraic_geometry.rst  # 1 doctest failed
+    sage -t --long /usr/share/doc/sage/en/developer/coding_in_other.rst  # 1 doctest failed
+    sage -t --long /usr/share/sage/src/sage/misc/gperftools.py  # 1 doctest failed
+    sage -t --long /usr/share/sage/src/sage/interfaces/qepcad.py  # 1 doctest failed
+    sage -t --long /usr/lib64/python2.7/site-packages/sagenb/notebook/misc.py  # 2 doctests failed
+    sage -t --long /usr/share/sage/src/sage/ext/memory.pyx  # 1 doctest failed
 
+All the failures can be qualified as minor, the only unexplained curiosity being the fault in `sage/interface/tests.py` where a test of ecls returns a different value. Some details:
 
-First observed in sage 5.12_beta5 but likely present in all sage from now on. A number of doctests involving matplotlib fail with the following output, this is now gone in matplotlib 1.3.1:
-
-::
-
-    doctest:2182: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2183: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2185: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2186: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2187: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2188: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2189: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2191: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2194: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2198: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2200: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2201: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2203: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2205: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2210: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2213: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2215: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2216: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2217: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2218: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2219: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2221: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2222: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2226: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2231: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2236: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2239: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2240: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2241: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2242: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2250: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2257: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2262: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2265: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2270: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2284: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2290: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2293: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2298: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2303: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2310: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2313: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2315: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2317: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-    doctest:2319: DeprecationWarning: Operator '<<' is deprecated, use '<<=' instead
-
-
-This is caused by the update of pyparsing to 2.0.1 in the main tree. This is a known issue for the matplotlib devs [http://sourceforge.net/mailarchive/forum.php?thread_name=rowen-5A7CDD.12173024072013%40news.gmane.org&forum_name=matplotlib-devel]. It turns out that the deprecation may have been in error and the message will disappear in pyparsing 2.0.2 [https://github.com/matplotlib/matplotlib/pull/2266#issuecomment-24896344].
-
-
-Here the list of failures for cschwan in sage-5.8:
-
-::
-
- The following tests failed:
-
- 01) sage -t  /usr/lib64/python2.7/site-packages/sagenb/notebook/misc.py # 2 doctests failed
- 02) sage -t  devel/sage-main/sage/calculus/interpolators.pyx # 2 doctests failed
- 03) sage -t  devel/sage-main/sage/calculus/riemann.pyx # 13 doctests failed
- 04) sage -t  devel/sage-main/sage/calculus/test_sympy.py # 1 doctests failed
- 05) sage -t  devel/sage-main/sage/functions/hyperbolic.py # 2 doctests failed
- 06) sage -t  devel/sage-main/sage/interfaces/qepcad.py # 1 doctests failed
- 07) sage -t  devel/sage-main/sage/libs/gap/element.pyx # 4 doctests failed
- 08) sage -t  devel/sage-main/sage/misc/inline_fortran.py # 4 doctests failed
- 09) sage -t  devel/sage-main/sage/misc/lazy_import_cache.py # 1 doctests failed
- 10) sage -t  devel/sage-main/sage/misc/package.py # 2 doctests failed
- 11) sage -t  devel/sage-main/sage/modules/vector_double_dense.pyx # 1 doctests failed
- 12) sage -t  devel/sage-main/sage/plot/matrix_plot.py # 1 doctests failed
- 13) sage -t  devel/sage-main/sage/plot/plot3d/implicit_surface.pyx # 2 doctests failed
- 14) sage -t  devel/sage-main/sage/plot/plot_field.py # 1 doctests failed
- 15) sage -t  devel/sage-main/sage/rings/polynomial/polynomial_element.pyx # 1 doctests failed
- 16) sage -t  devel/sage-main/sage/symbolic/constants.py # 1 doctests failed
- 17) sage -t  devel/sage-main/sage/symbolic/function.pyx # 1 doctests failed
-
-
-In order:
-
-01) Reordering issue
-
-02) "RuntimeWarning: divide by zero encountered in divide"
-
-03) "RuntimeWarning: divide by zero encountered in divide"
-
-04) Format issue caused by upgrade from sympy 0.7.1 to 0.7.2 
-
-05) "RuntimeWarning: divide by zero encountered in divide"
-
-06) Doctest looks for the non-existent file "/usr//default.qepcadrc" - has to be fixed
-
-07) LibGAP error and Reordering issue
-
-08) Fortran errors ?
-
-09) Will be fixed with Sage 5.9
-
-10) Has to be fixed
-
-11) "RuntimeWarning: divide by zero encountered in power"
-
-12) ?
-
-13) ?
-
-14) Numerical precision issue
-
-15) ?
-
-16) Format issue caused by upgrade from sympy 0.7.1 to 0.7.2 
-
-17) "RuntimeWarning: divide by zero encountered in divide"
-
-
-List of failures for kiwifb with 6.0-r1 (numpy 1.8, scipy 0.12, sympy 0.7.4.1, networkx 1.8.1, openblas, latest lib/singular 3.1.5), edited from the results of 6.0, numbering kept.
-
-::
-
- The following tests failed:
-
- 03) sage -t --long /usr/share/sage/src/sage/schemes/elliptic_curves/gal_reps.py  # Bad exit: 1
- 04) sage -t --long /usr/share/sage/src/sage/symbolic/expression.pyx  # 1 doctest failed
- 05) sage -t --long /usr/share/sage/src/sage/plot/graphics.py  # 1 doctest failed
- 06) sage -t --long /usr/share/sage/src/sage/functions/bessel.py  # 1 doctest failed
- 07) sage -t --long /usr/share/sage/src/sage/graphs/generic_graph.py  # 1 doctest failed
- 09) sage -t --long /usr/share/sage/src/sage/tests/cmdline.py  # 2 doctests failed
- 10) sage -t --long /usr/share/doc/sage/en/prep/Symbolics-and-Basic-Plotting.rst  # 1 doctest failed
- 11) sage -t --long /usr/share/sage/src/sage/modules/free_module_element.pyx  # 1 doctest failed
- 12) sage -t --long /usr/share/sage/src/sage/rings/integer.pyx  # 1 doctest failed
- 13) sage -t --long /usr/share/sage/src/sage/interfaces/tests.py  # 1 doctest failed
- 14) sage -t --long /usr/share/sage/src/sage/tests/book_stein_modform.py  # 1 doctest failed
- 15) sage -t --long /usr/share/sage/src/sage/matrix/matrix_space.py  # 1 doctest failed
- 16) sage -t --long /usr/share/sage/src/sage/doctest/control.py  # 1 doctest failed
- 18) sage -t --long /usr/share/sage/src/sage/functions/log.py  # 1 doctest failed
- 19) sage -t --long /usr/share/sage/src/sage/numerical/mip.pyx  # 1 doctest failed
- 20) sage -t --long /usr/share/sage/src/sage/matrix/matrix_double_dense.pyx  # 1 doctest failed
- 21) sage -t --long /usr/lib64/python2.7/site-packages/sagenb/misc/sphinxify.py  # 3 doctests failed
- 22) sage -t --long /usr/share/sage/src/sage/all.py  # 1 doctest failed
- 23) sage -t --long /usr/share/sage/src/sage/geometry/polyhedron/backend_cdd.py  # 1 doctest failed
- 24) sage -t --long /usr/share/sage/src/sage/modules/vector_double_dense.pyx  # 1 doctest failed
- 25) sage -t --long /usr/share/sage/src/sage/interfaces/qepcad.py  # 1 doctest failed
- 26) sage -t --long /usr/lib64/python2.7/site-packages/sagenb/notebook/misc.py  # 2 doctests failed
-
-
-In no particular order:
-
-Deprecation warning from numpy 1.8: 04, 05, 07, 10, 11, 15 and 18
-
-Other warnings: 24 (divide by zero)
-
-Path differences (to be fixed, as much as possible): 22 (stupid check), 25
-
-Output difference: 06 (same numerical result, different format), 19 (up to 1e-15), 20 (openblas instead of atlas error in 1e-17), 23 (cddlib? should fail but we get a result), 26 (external json used in Gentoo)
-
-python-exec instead of python: 09
-
-use of kash-bin: 03 - bad exit. Only happens when kash-bin is installed so the fault is probably in kash.
-
-Mysterious failure: 09, 13 (ecls), 16 (doctesting framework)
-
-gmp/mpir difference: 12 (test meant to fail and does so but with a different output), 14 (see [http://trac.sagemath.org/ticket/12661#comment:35])
-
-Formatting element: 21 (likely caused by sphinx version difference)
+* `sage/tests/cmdline.py` and `sage/misc/gperftools.py` s-o-g reports different python shell command.
+* `sage/functions/other.py` s-o-g gives equivalent answers, beta(b,a) instead of beta(a,b).
+* `sage/matrix/matrix_double_dense.pyx` numerical precision due to the use openblas, ATLAS users should be fine.
+* `en/constructions/algebraic_geometry.rst` and `en/developer/coding_in_other.rst` equivalent answer given in different order. Probably due to some difference in the way singular is built between vanilla and s-o-g.
+* `interfaces/qepcad.py` different location for binary package.
+* `sagenb/notebook/misc.py` different hash reported because we use a separate json. sagemathcloud has the same error :) this is harmless.
+* `ext/memory.pyx` formerly `rings/integer.pyx`, this one is due to different failure message between `gmp` and `mpir`.
+* `interfaces/tests.py` mysterious value for a `ecls` test.
