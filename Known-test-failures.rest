@@ -34,3 +34,12 @@ All the failures can be qualified as minor, the only unexplained curiosity being
 * `sagenb/notebook/misc.py` different hash reported because we use a separate json. sagemathcloud has the same error :) this is harmless.
 * `ext/memory.pyx` formerly `rings/integer.pyx`, this one is due to different failure message between `gmp` and `mpir`.
 * `interfaces/tests.py` mysterious value for a `ecls` test.
+
+
+Spotted in 6.8.beta0 but will fail for quite a few people who recently updated their keyword file
+
+::
+  
+    sage -t --long /usr/share/sage/src/sage/libs/libecm.pyx  # 1 doctest failed
+
+This is caused by `gmp-6.0.0a` the same failing test will work with `gmp-5.1.3-r1` we now depend on 6.0.0a because the latest iteration of the `ppl-1.1` ebuild depends on it (for no good reasons as far as I can see).
