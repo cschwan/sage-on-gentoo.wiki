@@ -36,10 +36,11 @@ All the failures can be qualified as minor, the only unexplained curiosity being
 * `interfaces/tests.py` mysterious value for a `ecls` test.
 
 
-Spotted in 6.8.beta0 but will fail for quite a few people who recently updated their keyword file
+doctests failing because of `gmp-6.0.0a` (forced upon us by `ppl-1.1`)
 
 ::
   
     sage -t --long /usr/share/sage/src/sage/libs/libecm.pyx  # 1 doctest failed
+    sage -t --long /usr/share/sage/src/sage/interfaces/maxima.py  # 2 doctests failed
 
-This is caused by `gmp-6.0.0a` the same failing test will work with `gmp-5.1.3-r1` we now depend on 6.0.0a because the latest iteration of the `ppl-1.1` ebuild depends on it (for no good reasons as far as I can see).
+For the first one we have a new behaviour from `gmp` and `gmp-ecm` upstream told me that the new behaviour was more consistent. For `maxima` it is an identified bug in `ecls` see issue #356 for more details and link to upstream bug.
