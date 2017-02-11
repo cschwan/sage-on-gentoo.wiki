@@ -9,38 +9,27 @@ Sage may write to:
 
     sage -testall
 
-Results from kiwifb with 6.6.beta6 on x86_64.
+Results from kiwifb with 7.5.1+ on x86_64.
 
 ::
 
-    sage -t --long /usr/share/sage/src/sage/tests/cmdline.py  # 1 doctest failed
-    sage -t --long /usr/share/sage/src/sage/interfaces/tests.py  # 1 doctest failed
-    sage -t --long /usr/share/sage/src/sage/functions/other.py  # 2 doctests failed
-    sage -t --long /usr/share/sage/src/sage/matrix/matrix_double_dense.pyx  # 1 doctest failed
-    sage -t --long /usr/share/doc/sage/en/constructions/algebraic_geometry.rst  # 1 doctest failed
-    sage -t --long /usr/share/doc/sage/en/developer/coding_in_other.rst  # 1 doctest failed
-    sage -t --long /usr/share/sage/src/sage/misc/gperftools.py  # 1 doctest failed
-    sage -t --long /usr/share/sage/src/sage/interfaces/qepcad.py  # 1 doctest failed
-    sage -t --long /usr/lib64/python2.7/site-packages/sagenb/notebook/misc.py  # 2 doctests failed
-    sage -t --long /usr/share/sage/src/sage/ext/memory.pyx  # 1 doctest failed
+ sage -t --long /usr/lib64/python2.7/site-packages/sage/tests/cmdline.py  # 1 doctest failed
+ sage -t --long /usr/lib64/python2.7/site-packages/sage/misc/cython.py  # 3 doctests failed
+ sage -t --long /usr/lib64/python2.7/site-packages/sage/rings/integer.pyx  # 1 doctest failed
+ sage -t --long /usr/lib64/python2.7/site-packages/sage/repl/interpreter.py  # 2 doctests failed
+ sage -t --long /usr/lib64/python2.7/site-packages/sage/interfaces/tests.py  # 1 doctest failed
+ sage -t --long /usr/lib64/python2.7/site-packages/sage/libs/libecm.pyx  # 1 doctest failed
+ sage -t --long /usr/lib64/python2.7/site-packages/sage/misc/gperftools.py  # 1 doctest failed
+ sage -t --long /usr/lib64/python2.7/site-packages/sage/interfaces/qepcad.py  # 1 doctest failed
+ sage -t --long /usr/lib64/python2.7/site-packages/sage/ext/memory.pyx  # 1 doctest failed
+ sage -t --long /usr/lib64/python2.7/site-packages/sagenb/notebook/misc.py  # 2 doctests failed
 
-All the failures can be qualified as minor, the only unexplained curiosity being the fault in `sage/interface/tests.py` where a test of ecls returns a different value. Some details:
+All the failures can be qualified as minor. Some details:
 
 * `sage/tests/cmdline.py` and `sage/misc/gperftools.py` s-o-g reports different python shell command.
-* `sage/functions/other.py` s-o-g gives equivalent answers, beta(b,a) instead of beta(a,b).
-* `sage/matrix/matrix_double_dense.pyx` numerical precision due to the use openblas, ATLAS users should be fine.
-* `en/constructions/algebraic_geometry.rst` and `en/developer/coding_in_other.rst` equivalent answer given in different order. Probably due to some difference in the way singular is built between vanilla and s-o-g.
 * `interfaces/qepcad.py` different location for binary package.
 * `sagenb/notebook/misc.py` different hash reported because we use a separate json. sagemathcloud has the same error :) this is harmless.
-* `ext/memory.pyx` formerly `rings/integer.pyx`, this one is due to different failure message between `gmp` and `mpir`.
-* `interfaces/tests.py` mysterious value for a `ecls` test.
-
-
-doctests failing because of `gmp-6.0.0a` (forced upon us by `ppl-1.1`)
-
-::
-  
-    sage -t --long /usr/share/sage/src/sage/libs/libecm.pyx  # 1 doctest failed
-    sage -t --long /usr/share/sage/src/sage/interfaces/maxima.py  # 2 doctests failed
-
-For the first one we have a new behaviour from `gmp` and `gmp-ecm` upstream told me that the new behaviour was more consistent. For `maxima` it is an identified bug in `ecls` see issue #356 for more details and link to upstream bug.
+* `ext/memory.pyx`, `rings/integer.pyx` and likely `repl/interpreter.py`, are due to different failure message between `gmp` and `mpir`.
+* `interfaces/tests.py` different value for a `ecls` test (a fix in sage to avoid a seg-fault in `ecls` under some circumstances).
+* `misc/cython.py` a compilation against `singular` fails and two subsequent tests also fail. Sage upstream has decided to move the singular headers one directory up and the compilation rely on this location for the headers. I am not going to move singular's header just for sage. Furthermore singular now ship `.pc` files which means you are supposed to have an easy way to know the location of the headers.
+* `libs/libecm.pyx` gmp 6+ has new behaviour compared to mpir. `gmp-ecm` upstream thinks the new behaviour is more consistent.
